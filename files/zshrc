@@ -175,7 +175,7 @@ function new-session() {
   tmux send-keys -t "$session:0" Enter
   tmux send-keys -t "$session:1" -l 'codex'
   tmux send-keys -t "$session:1" Enter
-  tmux send-keys -t "$session:2" -l 'honcho start'
+  tmux send-keys -t "$session:2" -l 'uvx honcho start'
   tmux send-keys -t "$session:2" Enter
   tmux send-keys -t "$session:3" -l 'lazygit'
   tmux send-keys -t "$session:3" Enter
