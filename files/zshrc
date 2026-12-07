@@ -165,7 +165,7 @@ function new-session() {
   tmux set-window-option -t "$session:0" automatic-rename off
 
   local window
-  for window in 1:codex 2:procfile 3:lazygit 4:shell; do
+  for window in 1:opencode 2:procfile 3:lazygit 4:shell; do
     tmux new-window -d -t "$session:${window%%:*}" \
       -n "${window#*:}" -c "$directory"
     tmux set-window-option -t "$session:${window%%:*}" automatic-rename off
@@ -173,7 +173,7 @@ function new-session() {
 
   tmux send-keys -t "$session:0" -l 'nvim'
   tmux send-keys -t "$session:0" Enter
-  tmux send-keys -t "$session:1" -l 'codex'
+  tmux send-keys -t "$session:1" -l 'opencode'
   tmux send-keys -t "$session:1" Enter
   tmux send-keys -t "$session:2" -l 'uvx honcho start'
   tmux send-keys -t "$session:2" Enter
