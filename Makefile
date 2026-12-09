@@ -1,7 +1,7 @@
-BASE_FILES=$(filter-out files/quake files/quake3 files/nsmb.conf,$(wildcard files/*))
+BASE_FILES=$(filter-out files/opencode files/quake files/quake3 files/nsmb.conf,$(wildcard files/*))
 FILES := $(BASE_FILES:files/%=%)
 
-.PHONY: all update git_template quake3-autoexec vkquake-config $(FILES)
+.PHONY: all update git_template opencode-config quake3-autoexec vkquake-config $(FILES)
 
 all: inspect update install
 
@@ -23,7 +23,16 @@ $(FILES):
 	rm -rf $(HOME)/.$@
 	ln -s $(PWD)/files/$@ $(HOME)/.$@
 
-install: git_template $(FILES) jupyter_server_config.json tmux-plugin-manager quake3-autoexec vkquake-config
+install: git_template $(FILES) jupyter_server_config.json opencode-config tmux-plugin-manager quake3-autoexec vkquake-config
+
+opencode-config:
+	mkdir -p "$(HOME)/.config/opencode"
+	@if [ -e "$(HOME)/.config/opencode/opencode.json" ] && \
+		! cmp -s "$(CURDIR)/files/opencode/opencode.json" "$(HOME)/.config/opencode/opencode.json"; then \
+		echo "Existing OpenCode config differs. Move it aside before installing." >&2; \
+		exit 1; \
+	fi
+	ln -sfn "$(CURDIR)/files/opencode/opencode.json" "$(HOME)/.config/opencode/opencode.json"
 
 git_template:
 	rm -rf $(HOME)/.$@
