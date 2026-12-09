@@ -1,5 +1,5 @@
+tap "anomalyco/tap"
 tap "basecamp/tap"
-tap "borkdude/brew"
 tap "databricks/tap"
 tap "nikitabobko/tap", trusted: { casks: ["aerospace"] }
 tap "vcmi/vcmi"
@@ -109,8 +109,6 @@ brew "p11-kit"
 brew "gnutls"
 # Generic library support script
 brew "libtool"
-# Validating, recursive, caching DNS resolver
-brew "unbound"
 # Implementation of the Smalltalk language
 brew "gnu-smalltalk"
 # Open source programming language to build simple/reliable/efficient software
@@ -255,6 +253,8 @@ brew "timg"
 brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
+# Validating, recursive, caching DNS resolver
+brew "unbound"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Vulkan Header files and API registry
@@ -273,6 +273,8 @@ brew "z"
 brew "zeromq"
 # UNIX shell (command interpreter)
 brew "zsh"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
 # Command-line interface for the Databricks platform
 brew "databricks/tap/databricks", trusted: true
 # E-books management software
@@ -303,20 +305,6 @@ cask "vlc"
 cask "whatcable"
 # Video communication and virtual meeting platform
 cask "zoom"
-mas "Developer", id: 640199958
-mas "Flycut", id: 442160987
-mas "G2FA", id: 6444865161
-mas "Keeper Password Manager", id: 414781829
-mas "Keynote", id: 409183694
-mas "Kindle Classic", id: 405399194
-mas "Menu Bar Calendar", id: 1558360383
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
-mas "Pharo Smalltalk", id: 6759073615
-mas "Shorts Blocker", id: 6451330524
-mas "Telegram", id: 747648890
-mas "Windows App", id: 1295203466
-mas "Xcode", id: 497799835
 go "github.com/DarthSim/overmind"
 uv "ucode", source: "git+https://github.com/databricks/ucode"
 npm "@openai/codex"
